@@ -21,7 +21,7 @@
     <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
     <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
     <li><a href="giveaway-bot.html" class="nav-link" data-page="giveaway-bot">Giveaway Bot</a></li>
-    <li><a href="gallery.html" class="nav-link" data-page="gallery">Gallery</a></li>
+    <!-- Hidden until there are photos: <li><a href="gallery.html" class="nav-link" data-page="gallery">Gallery</a></li> -->
     <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
   </ul>
 </nav>
@@ -34,12 +34,12 @@
 
   <section class="section">
     <div class="about-prose reveal">
-      <p>Hello there! I'm a Computer Science student at Cornell University as a Master of Engineering candidate, where I will graduate in December 2026. I like systems that involves a lot of moving parts, such as queues, retries, async pipelines, but I'm also curious how about these systems talk with the frontend. Lately, I've been working on ways on I can add LLMs that significantly improves my workflow.</p>
-      <p>In addition to my coursework, I'm also juggling between two internships: I'm an <strong>AI Engineer Intern at Redtail Studios</strong>, where I work on the async infrastructure behind a market intelligence platform, and a <strong>Full-Stack Developer Intern at <a href="https://lightgreen-cattle-515158.hostingersite.com/" target="_blank" rel = "noopener">Altheros Capital</a></strong>, where I bounce between Swift, backend APIs, and shipping web pages for the firm and its portfolio companies, including <a href="https://honeydew-rail-329463.hostingersite.com/" target="_blank" rel="noopener">Insane Vegan</a>,which I'm moving into a tech lead role. Although if I'm being totally honest, they're both Software Engineer roles with a fancy-ish titles.</p>
-      <p>Before that, I spent the 2025-2026 academic year as a <strong>Machine Learning Researcher at Gao Labs</strong>, working on adaptive sampling models for real-world uncertainty under the supervision of Yishuo Jiang and leading a small group of engineers turning research code into reproducible training pipelines. This semester, I've shifted gear and worked on world models. </p>
-      <p>Additionally, I've also been a <strong>teaching assistant at Cornell</strong> since fall 2023. I actually started off as an undergrad consultant, and got promoted to undergrad teaching assistant in spring 2026, and gradaute teaching assistant this semester.</p>
+      <p>Hello there! I just graduated from Cornell University with my Master of Engineering in Computer Science. I like systems that involve a lot of moving parts, such as queues, retries, and async pipelines, but I'm also curious about how these systems talk with the frontend. Lately, I've been working on ways to use LLMs to improve my workflow.</p>
+      <p>Alongside my coursework, I juggled two internships. I was a <strong>Software Engineering Intern at Redtail Studios</strong>, where I worked on the async infrastructure behind a market intelligence platform. I'm still a <strong>Software Engineering Intern at <a href="https://lightgreen-cattle-515158.hostingersite.com/" target="_blank" rel = "noopener">Altheros Capital</a></strong>, where I bounce between Swift, backend APIs, and shipping web pages for the firm and its portfolio companies, including <a href="https://honeydew-rail-329463.hostingersite.com/" target="_blank" rel="noopener">Insane Vegan</a>, where I'm moving into a tech lead role.</p>
+      <p>Before that, I spent the 2025-2026 academic year as a <strong>Machine Learning Researcher at Gao Labs</strong>, working on adaptive sampling models for real-world uncertainty under the supervision of Yishuo Jiang and leading a small group of engineers turning research code into reproducible training pipelines. This past semester, I shifted gears and worked on world models.</p>
+      <p>Additionally, I was on the <strong>teaching staff at Cornell</strong> from fall 2023 to fall 2026. I actually started off as an undergrad consultant, then got promoted to undergrad teaching assistant in spring 2026 and graduate teaching assistant in fall 2026.</p>
       <p>Outside of work and school, I built and maintain
-        <a href="giveaway-bot.html">wr-giveaway-finder</a>, a Discord bot that finds War Robots giveaways on YouTube and shares them to various discord server(include Sattu and Universe Pro), that's grown actual users across dozens of servers. Funny enough, it's my first project that wasn't just for a grade or an employer, which made it a different kind of learning experience. </p>
+        <a href="giveaway-bot.html">wr-giveaway-finder</a>, a Discord bot that finds War Robots giveaways on YouTube and shares them to various Discord servers (including Sattu and Universe Pro). It now has actual users across about 10 servers. Funny enough, it's my first project that wasn't just for a grade or an employer, which made it a different kind of learning experience. </p>
     </div>
   </section>
 
@@ -50,23 +50,7 @@
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <div class="timeline-head">
-            <h3>AI Engineer Intern</h3>
-            <span class="timeline-date">July 2026 – Present</span>
-          </div>
-          <p class="timeline-org">Redtail Studios · Remote</p>
-          <ul>
-            <li>Designed an asynchronous AWS architecture using EventBridge and SQS to parallelize processing across 18 platforms and 2,000 records, eliminating up to 2.5 hours of manual scraping.</li>
-            <li>Built test suites comprising 288 unit tests &amp; 15 integration tests, simulating FastAPI calls and AWS services with Moto.</li>
-            <li>Resolved an SQS production failure consuming 85% of monthly AWS capacity with timeouts, retries, S3 recovery, and DLQs.</li>
-            <li>Expanded public access to a proprietary market intelligence system with FastAPI endpoints.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="timeline-head">
-            <h3>Full-Stack Developer Intern</h3>
+            <h3>Software Engineering Intern</h3>
             <span class="timeline-date">June 2026 – Present</span>
           </div>
           <p class="timeline-org">Altheros Capital · Remote</p>
@@ -75,6 +59,22 @@
             <li>Standardized REST API documentation across 33 endpoints with structured errors, versioning, and OpenAPI specifications.</li>
             <li>Implemented 46 automated tests across Swift networking, backend schemas, and database migrations; built GitHub Actions CI/CD checks to detect API specification drift.</li>
             <li>Led development and deployment of React landing pages for a portfolio company and a production webpage for the firm's main website.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3>Software Engineering Intern</h3>
+            <span class="timeline-date">July 2026 – Oct. 2026</span>
+          </div>
+          <p class="timeline-org">Redtail Studios · Remote</p>
+          <ul>
+            <li>Designed an asynchronous AWS architecture using EventBridge and SQS to parallelize processing across 18 platforms and 2,000 records, eliminating up to 2.5 hours of manual scraping.</li>
+            <li>Built test suites comprising 288 unit tests &amp; 15 integration tests, simulating FastAPI calls and AWS services with Moto.</li>
+            <li>Resolved an SQS production failure consuming 85% of monthly AWS capacity with timeouts, retries, S3 recovery, and DLQs.</li>
+            <li>Expanded public access to a proprietary market intelligence system with FastAPI endpoints.</li>
           </ul>
         </div>
       </li>
@@ -98,7 +98,7 @@
         <div class="timeline-content">
           <div class="timeline-head">
             <h3>Graduate Teaching Assistant</h3>
-            <span class="timeline-date">Aug. 2023 – Present</span>
+            <span class="timeline-date">Aug. 2023 – Dec. 2026</span>
           </div>
           <p class="timeline-org">Cornell University · Ithaca, NY</p>
           <ul>
@@ -114,7 +114,7 @@
     <h2 class="section-title reveal">Education</h2>
     <div class="about-fact reveal">
       <span class="fact-label">Cornell University</span>
-      <span class="fact-value">M.Eng. Computer Science — Expected Dec. 2026</span>
+      <span class="fact-value">M.Eng. Computer Science — Dec. 2026</span>
       <span class="fact-value">B.S. Computer Science, GPA 3.2 — May 2026</span>
       <span class="fact-value">Dean's List: Spring 2025, Fall 2025, Spring 2026</span>
     </div>
@@ -182,8 +182,10 @@
 
   <section class="section contact-section">
     <h2 class="section-title reveal">Get in touch</h2>
+    <p class="contact-sub reveal">Job hunting for new-grad SWE roles and always up for a coffee chat — grab a slot below, or reach me directly.</p>
     <div class="contact-links reveal">
-      <a href="mailto:dc777@cornell.edu" class="btn btn-primary">dc777@cornell.edu</a>
+      <a href="https://calendar.app.google/rbnqxtGFrswezf7ZA" target="_blank" rel="noopener" class="btn btn-primary">Grab a coffee chat</a>
+      <a href="mailto:dc777@cornell.edu" class="btn btn-ghost">dc777@cornell.edu</a>
       <a href="https://linkedin.com/in/dennischen-cs" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
       <a href="https://github.com/spectre729" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
     </div>
