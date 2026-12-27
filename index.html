@@ -25,7 +25,7 @@
     <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
     <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
     <li><a href="giveaway-bot.html" class="nav-link" data-page="giveaway-bot">Giveaway Bot</a></li>
-    <li><a href="gallery.html" class="nav-link" data-page="gallery">Gallery</a></li>
+    <!-- Hidden until there are photos: <li><a href="gallery.html" class="nav-link" data-page="gallery">Gallery</a></li> -->
     <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
   </ul>
 </nav>
@@ -35,10 +35,10 @@
     <div class="hero-inner reveal">
       <p class="hero-kicker">Dennis Chen</p>
       <h1 class="hero-name">Hi, I'm Dennis.</h1>
-      <p class="hero-sub">I'm a master student studying computer science at Cornell where I'm building things across AI, backend systems, and the web. I'm currently interning at a couple of places and running a Discord bot that somehow found
-        real users. Here's where to find everything — the longer version is on the
+      <p class="hero-sub">I just graduated from Cornell with my MEng in Computer Science, and I like building things across AI, backend systems, and the web. I'm currently interning at Altheros Capital, running a Discord bot that somehow found
+        real users, and looking for a full-time software engineer role. Here's where to find everything — the longer version is on the
         <a href="about.html">About page</a>.</p>
-      <p class="hero-note">Also currently a <a href="about.html#experience">Graduate Teaching Assistant at Cornell</a>.</p>
+      <p class="hero-note">Previously a <a href="about.html#experience">Graduate Teaching Assistant at Cornell</a>.</p>
     </div>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
   </section>
@@ -72,14 +72,8 @@
       </a>
     </div>
 
-    <h2 class="section-eyebrow reveal">My current internships</h2>
+    <h2 class="section-eyebrow reveal">Where I've worked</h2>
     <div class="card-grid reveal">
-      <a class="company-card" href="https://redtail-studios.com/" target="_blank" rel="noopener">
-        <h3>Redtail Studios</h3>
-        <p class="company-role">Software Engineering Intern</p>
-        <p>Building async AWS pipelines and APIs behind a market intelligence platform.</p>
-        <span class="card-arrow">Visit site →</span>
-      </a>
       <a class="company-card" href="https://lightgreen-cattle-515158.hostingersite.com/" target="_blank" rel="noopener">
         <h3>Altheros Capital</h3>
         <p class="company-role">Software Engineering Intern</p>
@@ -92,6 +86,12 @@
         <p>An Altheros Capital portfolio company for, well, insane vegans. Did too good and somehow now the tech lead.</p>
         <span class="card-arrow">Visit site →</span>
       </a>
+      <a class="company-card" href="https://redtail-studios.com/" target="_blank" rel="noopener">
+        <h3>Redtail Studios</h3>
+        <p class="company-role">Software Engineering Intern · July – Oct. 2026</p>
+        <p>Built async AWS pipelines and APIs behind a market intelligence platform.</p>
+        <span class="card-arrow">Visit site →</span>
+      </a>
     </div>
 
     <h2 class="section-eyebrow reveal">What I've built</h2>
@@ -99,12 +99,26 @@
       <div class="featured-text">
         <p class="featured-label">First personal project</p>
         <h3>wr-giveaway-finder</h3>
-        <p>A Discord bot that finds and shares real YouTube giveaways every day. Started as a weekend project, and now running on an infrastructure that can support up to 100 discord servers.</p>
+        <p>A Discord bot that finds and shares real YouTube giveaways every day. Started as a weekend project, and now running in about 10 Discord servers, on infrastructure that can support up to 100.</p>
       </div>
       <div class="featured-cta">
         <a class="btn btn-primary" href="https://spectre729.github.io/wr-giveaway-finder.github.io/" target="_blank" rel="noopener">Try it live</a>
         <a class="btn btn-ghost" href="giveaway-bot.html">Read the story →</a>
       </div>
+    </div>
+    <div class="card-grid reveal">
+      <a class="company-card" href="https://github.com/spectre729/info-5940-final" target="_blank" rel="noopener">
+        <h3>Job Application Agent</h3>
+        <p class="company-role">Python · JavaScript · Docker · OpenAI API</p>
+        <p>An AI agent that finds jobs and internships for college students, then shows why each one fits and what's missing. Team project for Cornell's INFO 5940.</p>
+        <span class="card-arrow">View code →</span>
+      </a>
+      <a class="company-card" href="https://github.com/spectre729/cs4414_final_RAG_system" target="_blank" rel="noopener">
+        <h3>RAG System in C++</h3>
+        <p class="company-role">C++17 · FAISS · llama.cpp · Docker</p>
+        <p>A retrieval-augmented generation pipeline that runs entirely on a local CPU: embeddings, vector search, and a small language model. Built for CS 4414.</p>
+        <span class="card-arrow">View code →</span>
+      </a>
     </div>
   </section>
 </main>
