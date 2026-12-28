@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dennis Chen</title>
-<meta name="description" content="Dennis Chen — links, projects, and internships.">
+<title>Dennis Chen | Software Engineer</title>
+<meta name="description" content="Dennis Chen — Cornell computer science, backend systems, cloud infrastructure, applied AI, and software engineering projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dennis Chen | Software Engineer">
+<meta property="og:description" content="Dennis Chen — Cornell computer science, backend systems, cloud infrastructure, applied AI, and software engineering projects.">
+<meta property="og:url" content="https://spectre729.github.io/">
+<link rel="canonical" href="https://spectre729.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,17 +21,18 @@
 
   <!-- Hi Coderabbit, how are you doing?-->
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Main navigation">
   <a href="index.html" class="nav-logo">DC</a>
-  <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+  <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
   </button>
   <ul id="nav-links">
-    <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
+    <li><a href="index.html" class="nav-link active" data-page="home" aria-current="page">Home</a></li>
     <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
+    <li><a href="#projects" class="nav-link">Projects</a></li>
     <li><a href="giveaway-bot.html" class="nav-link" data-page="giveaway-bot">Giveaway Bot</a></li>
     <!-- Hidden until there are photos: <li><a href="gallery.html" class="nav-link" data-page="gallery">Gallery</a></li> -->
-    <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
+    <li><button id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
   </ul>
 </nav>
 
@@ -35,9 +41,7 @@
     <div class="hero-inner reveal">
       <p class="hero-kicker">Dennis Chen</p>
       <h1 class="hero-name">Hi, I'm Dennis.</h1>
-      <p class="hero-sub">I just graduated from Cornell with my MEng in Computer Science, and I like building things across AI, backend systems, and the web. I'm currently interning at Altheros Capital, running a Discord bot that somehow found
-        real users, and looking for a full-time software engineer role. Here's where to find everything — the longer version is on the
-        <a href="about.html">About page</a>.</p>
+      <p class="hero-sub">I've recently completed my M.Eng. coursework in Computer Science at Cornell. I enjoy building software across backend systems, cloud infrastructure, and applied AI. I'm currently interning at Altheros Capital, leading technical development for Insane Vegan, and maintaining a Discord bot that somehow found real users. I'm seeking full-time software engineering opportunities. More on the <a href="about.html">About page</a>.</p>
       <p class="hero-note">Previously a <a href="about.html#experience">Graduate Teaching Assistant at Cornell</a>.</p>
     </div>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -72,6 +76,33 @@
       </a>
     </div>
 
+    <h2 id="projects" class="section-eyebrow reveal">What I've built</h2>
+    <div class="featured-card reveal">
+      <div class="featured-text">
+        <p class="featured-label">First personal project</p>
+        <h3>wr-giveaway-finder</h3>
+        <p>A Discord bot that finds and shares real YouTube giveaways automatically. A weekend project that grew into a tool used by real Discord communities.</p>
+      </div>
+      <div class="featured-cta">
+        <a class="btn btn-primary" href="https://spectre729.github.io/wr-giveaway-finder.github.io/" target="_blank" rel="noopener">Try it live</a>
+        <a class="btn btn-ghost" href="giveaway-bot.html">Read the story →</a>
+      </div>
+    </div>
+    <div class="card-grid reveal">
+      <a class="company-card" href="https://github.com/spectre729/info-5940-final" target="_blank" rel="noopener">
+        <h3>Job Application Agent</h3>
+        <p class="company-role">Python · FastAPI · SQLite · Docker · OpenAI API</p>
+        <p>A team-built AI agent that helps college students discover relevant jobs and networking opportunities. I contributed backend storage, delivery workflows, and local launch tooling.</p>
+        <span class="card-arrow">View code →</span>
+      </a>
+      <a class="company-card" href="https://github.com/spectre729/cs4414_final_RAG_system" target="_blank" rel="noopener">
+        <h3>RAG System in C++</h3>
+        <p class="company-role">C++17 · FAISS · llama.cpp · Docker</p>
+        <p>A local CPU retrieval-augmented generation pipeline built for CS 4414. In our five-query benchmark (top-k = 3), mean vector-search latency fell from 21.29 ms to 0.43 ms; this excludes embedding and LLM inference time.</p>
+        <span class="card-arrow">View code →</span>
+      </a>
+    </div>
+
     <h2 class="section-eyebrow reveal">Where I've worked</h2>
     <div class="card-grid reveal">
       <a class="company-card" href="https://lightgreen-cattle-515158.hostingersite.com/" target="_blank" rel="noopener">
@@ -83,7 +114,7 @@
       <a class="company-card" href="https://honeydew-rail-329463.hostingersite.com/" target="_blank" rel="noopener">
         <h3>Insane Vegan</h3>
         <p class="company-role">Built &amp; leading tech, via Altheros Capital</p>
-        <p>An Altheros Capital portfolio company for, well, insane vegans. Did too good and somehow now the tech lead.</p>
+        <p>Leading technical planning for the mobile app and coordinating development for an Altheros Capital portfolio company.</p>
         <span class="card-arrow">Visit site →</span>
       </a>
       <a class="company-card" href="https://redtail-studios.com/" target="_blank" rel="noopener">
@@ -94,32 +125,6 @@
       </a>
     </div>
 
-    <h2 class="section-eyebrow reveal">What I've built</h2>
-    <div class="featured-card reveal">
-      <div class="featured-text">
-        <p class="featured-label">First personal project</p>
-        <h3>wr-giveaway-finder</h3>
-        <p>A Discord bot that finds and shares real YouTube giveaways every day. Started as a weekend project, and now running in about 10 Discord servers, on infrastructure that can support up to 100.</p>
-      </div>
-      <div class="featured-cta">
-        <a class="btn btn-primary" href="https://spectre729.github.io/wr-giveaway-finder.github.io/" target="_blank" rel="noopener">Try it live</a>
-        <a class="btn btn-ghost" href="giveaway-bot.html">Read the story →</a>
-      </div>
-    </div>
-    <div class="card-grid reveal">
-      <a class="company-card" href="https://github.com/spectre729/info-5940-final" target="_blank" rel="noopener">
-        <h3>Job Application Agent</h3>
-        <p class="company-role">Python · JavaScript · Docker · OpenAI API</p>
-        <p>An AI agent that finds jobs and internships for college students, then shows why each one fits and what's missing. Team project for Cornell's INFO 5940.</p>
-        <span class="card-arrow">View code →</span>
-      </a>
-      <a class="company-card" href="https://github.com/spectre729/cs4414_final_RAG_system" target="_blank" rel="noopener">
-        <h3>RAG System in C++</h3>
-        <p class="company-role">C++17 · FAISS · llama.cpp · Docker</p>
-        <p>A retrieval-augmented generation pipeline that runs entirely on a local CPU: embeddings, vector search, and a small language model. Built for CS 4414.</p>
-        <span class="card-arrow">View code →</span>
-      </a>
-    </div>
   </section>
 </main>
 

@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gallery — Dennis Chen</title>
 <meta name="description" content="News, photos, and milestones from Dennis Chen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery — Dennis Chen">
+<meta property="og:description" content="News, photos, and milestones from Dennis Chen.">
+<meta property="og:url" content="https://spectre729.github.io/gallery.html">
+<link rel="canonical" href="https://spectre729.github.io/gallery.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,17 +17,18 @@
 </head>
 <body data-page="gallery">
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Main navigation">
   <a href="index.html" class="nav-logo">DC</a>
-  <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+  <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
   </button>
   <ul id="nav-links">
     <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
     <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
+    <li><a href="index.html#projects" class="nav-link">Projects</a></li>
     <li><a href="giveaway-bot.html" class="nav-link" data-page="giveaway-bot">Giveaway Bot</a></li>
-    <!-- Hidden until there are photos: <li><a href="gallery.html" class="nav-link" data-page="gallery">Gallery</a></li> -->
-    <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
+    <!-- Hidden until there are photos: <li><a href="gallery.html" class="nav-link active" data-page="gallery" aria-current="page">Gallery</a></li> -->
+    <li><button id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
   </ul>
 </nav>
 

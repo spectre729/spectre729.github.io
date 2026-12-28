@@ -4,7 +4,8 @@
   /* ---------- Theme toggle ---------- */
   const themeToggle = document.getElementById('theme-toggle');
   const root = document.documentElement;
-  const storedTheme = localStorage.getItem('theme');
+  let storedTheme;
+  try { storedTheme = localStorage.getItem('theme'); } catch { /* Storage may be disabled. */ }
   if (storedTheme) root.setAttribute('data-theme', storedTheme);
   updateThemeIcon();
 
@@ -13,7 +14,7 @@
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next = current === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    try { localStorage.setItem('theme', next); } catch { /* Theme still works for this page. */ }
     updateThemeIcon();
   });
 
@@ -21,15 +22,28 @@
     const current = root.getAttribute('data-theme') ||
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     themeToggle.textContent = current === 'dark' ? '☀️' : '🌙';
+    themeToggle.setAttribute('aria-pressed', String(current === 'dark'));
   }
 
   /* ---------- Mobile nav ---------- */
   const navToggle = document.getElementById('nav-toggle');
   const navLinks = document.getElementById('nav-links');
+  root.classList.add('js');
+  function closeMenu() {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
   navToggle.addEventListener('click', () => {
     const open = navLinks.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', String(open));
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeMenu();
+      navToggle.focus();
+    }
+  });
+  window.matchMedia('(max-width: 720px)').addEventListener('change', closeMenu);
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
@@ -48,12 +62,15 @@
   /* ---------- Active nav link (per page) ---------- */
   const currentPage = document.body.getAttribute('data-page');
   document.querySelectorAll('.nav-link').forEach(link => {
-    link.classList.toggle('active', link.getAttribute('data-page') === currentPage);
+    const active = link.getAttribute('data-page') === currentPage;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   });
 
   /* ---------- Reveal on scroll ---------- */
   const revealEls = document.querySelectorAll('.reveal');
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(el => el.classList.add('is-visible'));
   } else {
     const revealObserver = new IntersectionObserver((entries, obs) => {
@@ -64,14 +81,22 @@
         }
       });
     }, { threshold: 0.15 });
+    root.classList.add('reveal-enabled');
     revealEls.forEach(el => revealObserver.observe(el));
+    document.addEventListener('focusin', event => {
+      const section = event.target.closest('.reveal');
+      if (section) section.classList.add('is-visible');
+    });
   }
 
   /* ---------- Hero canvas particle background ---------- */
   const canvas = document.getElementById('bg-canvas');
   if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     const hero = canvas.parentElement;
+    let frameId = null;
+    let heroVisible = true;
     let particles = [];
     let width, height;
 
@@ -127,11 +152,28 @@
         ctx.fill();
       });
 
-      requestAnimationFrame(tick);
+      frameId = requestAnimationFrame(tick);
+    }
+
+    function syncAnimation() {
+      const shouldAnimate = heroVisible && !document.hidden;
+      if (shouldAnimate && frameId === null) frameId = requestAnimationFrame(tick);
+      if (!shouldAnimate && frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+      }
     }
 
     resize();
     window.addEventListener('resize', resize);
-    tick();
+    document.addEventListener('visibilitychange', syncAnimation);
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        syncAnimation();
+      });
+      heroObserver.observe(hero);
+    }
+    syncAnimation();
   }
 })();

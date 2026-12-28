@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wr-giveaway-finder — Dennis Chen</title>
 <meta name="description" content="wr-giveaway-finder — a Discord bot that surfaces real YouTube giveaways daily.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="wr-giveaway-finder — Dennis Chen">
+<meta property="og:description" content="wr-giveaway-finder — a Discord bot that surfaces real YouTube giveaways daily.">
+<meta property="og:url" content="https://spectre729.github.io/giveaway-bot.html">
+<link rel="canonical" href="https://spectre729.github.io/giveaway-bot.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,17 +17,18 @@
 </head>
 <body data-page="giveaway-bot">
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Main navigation">
   <a href="index.html" class="nav-logo">DC</a>
-  <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+  <button id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
   </button>
   <ul id="nav-links">
     <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
     <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
-    <li><a href="giveaway-bot.html" class="nav-link" data-page="giveaway-bot">Giveaway Bot</a></li>
+    <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+    <li><a href="giveaway-bot.html" class="nav-link active" data-page="giveaway-bot" aria-current="page">Giveaway Bot</a></li>
     <!-- Hidden until there are photos: <li><a href="gallery.html" class="nav-link" data-page="gallery">Gallery</a></li> -->
-    <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙</button></li>
+    <li><button id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button></li>
   </ul>
 </nav>
 
@@ -40,24 +46,12 @@
   <section class="section">
     <div class="stat-grid reveal">
       <div class="stat-card">
-        <span class="stat-number">50</span>
-        <span class="stat-label">YouTube videos scraped per query</span>
-      </div>
-      <div class="stat-card">
         <span class="stat-number">6–7</span>
-        <!-- six seven lol
-          
-        but i'm serious it is around 6 to 7 videos per day, more during new events
-        -->
-        <span class="stat-label">qualified giveaways surfaced daily</span>
+        <span class="stat-label">qualified giveaways per day (historical observation)</span>
       </div>
       <div class="stat-card">
-        <span class="stat-number">80–90%</span>
-        <span class="stat-label">of irrelevant results filtered out</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number">100</span>
-        <span class="stat-label">Discord servers supported</span>
+        <span class="stat-number">~10</span>
+        <span class="stat-label">Discord servers reached historically</span>
       </div>
     </div>
   </section>
@@ -67,7 +61,7 @@
     <div class="about-prose reveal">
       <p>Most projects that I've worked on were for a class. This one wasn't. 
         As a (mostly) free-to-play, or F2P, War Robots player, I wanted to help other F2P players increase their chances of getting the best equipment in War Robots. Keeping track of giveaway videos across a few big YouTubers is tiring, and keeping track of every eligible YouTuber would be worse. Oddly enough, I kept missing good giveaways buried in a flood of low-effort YouTube videos, and I figured I could filter the noise better than scrolling ever would.</p>
-      <p>It's grown into the first thing I've built that real people actually use without me asking them to: it's running across about 10 Discord servers, quietly doing its job every day. That made it a different kind of project to work on; no spec, no deadline, just "does this actually work for the people using it."</p>
+      <p>It's grown into the first thing I've built that real people actually use without me asking them to: it has served around 10 Discord servers, quietly doing its job. That made it a different kind of project to work on; no spec, no deadline, just "does this actually work for the people using it."</p>
     </div>
   </section>
 
@@ -82,6 +76,17 @@
         around a simple principle: do the cheap filtering first, and only spend an LLM call on videos
         that actually need judgment.</p>
     </div>
+    <figure class="pipeline reveal">
+      <figcaption>Giveaway discovery and delivery pipeline</figcaption>
+      <ol class="pipeline-steps">
+        <li><strong>YouTube Data API</strong><span>Retrieve candidate videos</span></li>
+        <li><strong>Scheduled Python job</strong><span>Runs on Google Compute Engine</span></li>
+        <li><strong>Keyword filter</strong><span>Filter candidates before invoking an LLM</span></li>
+        <li><strong>Conditional LLM classification</strong><span>Classify ambiguous videos; clear matches skip this step</span></li>
+        <li><strong>PostgreSQL</strong><span>Check previously seen giveaways and subscriptions</span></li>
+        <li><strong>Discord bot</strong><span>Deliver notifications to subscribed servers</span></li>
+      </ol>
+    </figure>
     <div class="tag-list reveal">
       <span>Python</span><span>PostgreSQL</span><span>OpenAI API</span><span>YouTube Data API</span><span>Google Compute Engine</span><span>discord.py</span>
     </div>

@@ -88,18 +88,18 @@ section.section {
 }
 
 /* ---------- Reveal-on-scroll ---------- */
-.reveal {
+.reveal-enabled .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-.reveal.is-visible {
+.reveal-enabled .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal-enabled .reveal { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; transition-duration: 0.01ms !important; }
 }
 
@@ -601,4 +601,22 @@ section.section {
   #nav-links li:last-child { border-bottom: none; padding-top: 16px; }
   .timeline { padding-left: 22px; }
   .timeline-dot { left: -29px; }
+}
+
+/* ---------- Portfolio accessibility and architecture ---------- */
+#projects { scroll-margin-top: calc(var(--nav-h) + 20px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.pipeline { margin: 28px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: clamp(16px, 4vw, 28px); }
+.pipeline figcaption { font-weight: 600; margin-bottom: 18px; }
+.pipeline-steps { list-style: none; display: grid; gap: 20px; max-width: 500px; margin: 0 auto; padding: 0; }
+.pipeline-steps li { position: relative; padding: 12px 16px; text-align: center; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-alt); }
+.pipeline-steps li:not(:last-child)::after { content: "↓"; position: absolute; bottom: -23px; left: 50%; transform: translateX(-50%); color: var(--accent); }
+.pipeline-steps li span { display: block; font-size: .85rem; color: var(--text-muted); }
+html:not(.js) #theme-toggle { display: none; }
+@media (max-width: 720px) {
+  .js #nav-links:not(.open) { visibility: hidden; pointer-events: none; }
+  html:not(.js) #navbar { position: static; height: auto; flex-wrap: wrap; padding: 14px 24px; }
+  html:not(.js) #nav-toggle { display: none; }
+  html:not(.js) #nav-links { position: static; transform: none; flex-direction: row; flex-wrap: wrap; padding: 0; gap: 8px 16px; background: transparent; border: 0; }
+  html:not(.js) #nav-links li { width: auto; padding: 0; border: 0; }
 }
