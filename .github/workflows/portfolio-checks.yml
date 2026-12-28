@@ -1,0 +1,16 @@
+name: Portfolio checks
+on:
+  pull_request:
+  push:
+    branches: [main, portfolio-refresh-2027]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check script.js
+      - name: Check local links and navigation
+        run: python3 scripts/check_portfolio.py
